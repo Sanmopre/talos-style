@@ -42,6 +42,16 @@ Made and tested with Godot 4.7.2, in Forward+ and Compatibility. All types and o
 
 ![Controls of Godot in the style, over a 3D view, with a menu and a dialog](docs/images/godot-controls.jpg)
 
+## Use it in a documentation site
+
+For [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/), with this repository as a submodule:
+
+```yaml
+hooks: [submodules/talos-style/mkdocs/talos_style.py]
+```
+
+More: [docs/mkdocs.md](docs/mkdocs.md).
+
 ## Dialogs
 
 | Web | Godot |
@@ -68,12 +78,16 @@ GODOT=/path/to/godot godot/build.sh       # the same, and the theme for Godot
 Commit what comes out. npm and submodules both keep the exact commit that an application was given, so no application
 changes by surprise. `npm update talos-style`, or a pull in the submodule, takes the newest.
 
+[Iris](https://github.com/Sanmopre/Iris) and [spain_tileset_generator](https://github.com/Sanmopre/spain_tileset_generator) look for a
+newer version every hour by themselves: `.github/workflows/style.yml` in those repositories moves the submodule and commits.
+
 | Path | What |
 |---|---|
 | `tokens.json` | The values: colours, glass, sizes |
 | `src/controls.css` | The controls of the web |
 | `web/` | What web pages use. Written by `build.js` |
 | `godot/addons/talos_style/` | What Godot projects use. `theme.tres`, `title.tres`, `tokens.gd` and `icons/` are written by the build |
+| `mkdocs/` | What documentation sites use |
 | `demo/`, `godot/demo/` | The examples in the pictures. Open `demo/index.html`, or the project `godot/` in Godot |
 
 ## License

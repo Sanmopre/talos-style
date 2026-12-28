@@ -12,6 +12,11 @@ test('every variable that the controls use exists', () => {
     for (const [, name] of css.matchAll(/var\((--[\w-]+)/g)) assert.ok(known.has(name), name);
 });
 
+test('every variable of the style that documentation sites use exists', () => {
+    const known = new Set([...read('web/tokens.css').matchAll(/(--[\w-]+):/g)].map(m => m[1]));
+    for (const [, name] of read('mkdocs/material.css').matchAll(/var\((--(?!md-)[\w-]+)/g)) assert.ok(known.has(name), name);
+});
+
 test('the values are the same for the web, for scripts and for Godot', () => {
     const css = read('web/tokens.css'), gd = read('godot/addons/talos_style/tokens.gd');
     for (const [name, value] of Object.entries(colour)) {

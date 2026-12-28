@@ -1,0 +1,106 @@
+/* Material for MkDocs in the colours of TALOS. Comes after web/tokens.css; loaded by talos_style.py. */
+[data-md-color-scheme=slate] {
+  color-scheme: dark;
+  --md-text-font: Manrope;
+  --md-default-bg-color: var(--back);
+  --md-default-bg-color--light: rgb(3 6 9 / .7);
+  --md-default-bg-color--lighter: rgb(3 6 9 / .3);
+  --md-default-bg-color--lightest: rgb(3 6 9 / .12);
+  --md-default-fg-color: var(--ink);
+  --md-default-fg-color--light: var(--soft);
+  --md-default-fg-color--lighter: rgb(255 255 255 / .4);
+  --md-default-fg-color--lightest: var(--line);
+  --md-primary-fg-color: var(--list);
+  --md-primary-fg-color--light: var(--list);
+  --md-primary-fg-color--dark: var(--back);
+  --md-primary-bg-color: var(--ink);
+  --md-primary-bg-color--light: var(--soft);
+  --md-accent-fg-color: var(--amber);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--amber) 12%, transparent);
+  --md-accent-bg-color: var(--on-amber);
+  --md-typeset-color: rgb(255 255 255 / .9);
+  --md-typeset-a-color: var(--blue);
+  --md-typeset-table-color: var(--line);
+  --md-typeset-table-color--light: rgb(255 255 255 / .05);
+  --md-typeset-kbd-color: var(--list);
+  --md-typeset-kbd-accent-color: var(--well);
+  --md-typeset-kbd-border-color: var(--back);
+  --md-typeset-mark-color: color-mix(in srgb, var(--amber) 35%, transparent);
+  --md-code-bg-color: var(--well);
+  --md-code-fg-color: rgb(255 255 255 / .92);
+  --md-code-hl-color: var(--amber);
+  --md-code-hl-color--light: color-mix(in srgb, var(--amber) 14%, transparent);
+  --md-code-hl-keyword-color: var(--blue);
+  --md-code-hl-string-color: #a8e6b8;
+  --md-code-hl-number-color: var(--amber);
+  --md-code-hl-function-color: var(--cyan);
+  --md-code-hl-constant-color: var(--cyan);
+  --md-code-hl-special-color: var(--red);
+  --md-code-hl-comment-color: rgb(255 255 255 / .6);
+  --md-admonition-bg-color: transparent;
+  --md-footer-bg-color: var(--back);
+  --md-footer-bg-color--dark: var(--back);
+  --md-shadow-z1: var(--shade);
+  --md-shadow-z2: var(--shade);
+  --md-shadow-z3: var(--shade);
+}
+
+/* A little light behind the page, so that the glass has something to blur. */
+body { background: radial-gradient(60rem 34rem at 85% -8rem, rgb(46 84 104 / .5), transparent 70%), radial-gradient(50rem 40rem at -10% 40rem, rgb(27 60 82 / .35), transparent 70%), var(--back); }
+.md-typeset { font-weight: 500; }
+.md-typeset :is(h1, h2, h3, h4) { color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
+.md-typeset :is(h1, h2) { text-shadow: var(--glow); }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+/* ---- The bar on top, of glass, and what opens from it ---- */
+.md-header, .md-tabs { background: none; }
+.md-header { background: var(--sheen), var(--tint); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: none; border-bottom: 1px solid var(--line); }
+.md-header--shadow { box-shadow: var(--shade); }
+.md-header__title { font-weight: 700; text-shadow: var(--glow); }
+.md-tabs__link { font-weight: 600; opacity: 1; color: var(--soft); }
+.md-tabs__link:hover { color: var(--ink); }
+.md-tabs__item--active .md-tabs__link { color: var(--ink); text-shadow: var(--glow); }
+.md-tabs__item--active { box-shadow: inset 0 -2px 0 var(--amber); }
+.md-search__form { border-radius: 99px; background: var(--well); }
+.md-search__form:hover { background: var(--over); }
+.md-search__input::placeholder, .md-search__icon { color: var(--soft); }
+.md-search__output { background: var(--list); }
+[data-md-toggle=search]:checked ~ .md-header .md-search__form { background: var(--list); color: var(--ink); border-radius: var(--round-field) var(--round-field) 0 0; }
+.md-search-result .md-typeset { color: var(--soft); }
+.md-search-result__meta { background: var(--well); color: var(--soft); }
+.md-top { background: var(--list); color: var(--ink); border: 1px solid var(--line); border-radius: 99px; }
+.md-tooltip2__inner, .md-tooltip__inner { background: var(--list); }
+
+/* ---- Contents ---- */
+.md-nav { font-weight: 500; }
+.md-nav__link { color: var(--soft); }
+.md-nav__item .md-nav__link--active, .md-nav__item .md-nav__link--active code { color: var(--amber); font-weight: 700; }
+.md-nav--primary .md-nav__title { background: var(--list); color: var(--ink); }
+@media screen and (max-width: 76.234375em) { .md-nav--primary, .md-nav--primary .md-nav, .md-sidebar--primary { background: var(--list); } }
+@media screen and (min-width: 76.25em) { .md-nav__title, .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link { background: none; box-shadow: none; } }
+@media screen and (min-width: 60em) { .md-nav--secondary .md-nav__title { background: none; box-shadow: none; } }
+
+/* ---- Text ---- */
+.md-typeset a:not(.md-button, .headerlink) { text-decoration-color: color-mix(in srgb, var(--blue) 45%, transparent); text-underline-offset: .2em; }
+.md-typeset :is(p, li, td, dd) > a:not(.md-button, .headerlink) { text-decoration-line: underline; }
+.md-typeset hr { border-color: var(--line); }
+.md-typeset code { border-radius: 6px; }
+.md-typeset pre > code { border-radius: var(--round-row); border: 1px solid var(--line); }
+.md-typeset .highlight :is(.nt, .nf, .nc) { color: var(--cyan); }
+.md-typeset table:not([class]) { border: 1px solid var(--line); border-radius: var(--round-row); background: rgb(255 255 255 / .03); }
+.md-typeset table:not([class]) th { color: var(--cyan); font-weight: 700; }
+.md-typeset :is(.admonition, details) { border: 1px solid var(--line); border-left: 3px solid var(--cyan); border-radius: var(--round-row); background: var(--sheen), rgb(14 22 32 / .6); box-shadow: none; }
+.md-typeset :is(.admonition-title, summary) { background: none !important; font-weight: 700; }
+.md-typeset :is(.warning, .danger, .failure, .bug) { border-left-color: var(--amber); }
+.md-typeset :is(.danger, .failure, .bug) { border-left-color: var(--danger); }
+.md-typeset .md-button { border: 0; border-radius: 99px; padding: .4em 1.2em; font-weight: 600; color: var(--ink); background: var(--well); }
+.md-typeset .md-button:is(:hover, :focus) { background: var(--over); color: var(--ink); }
+.md-typeset .md-button--primary { background: var(--amber); color: var(--on-amber); }
+.md-typeset .md-button--primary:is(:hover, :focus) { background: var(--amber-over); color: var(--on-amber); }
+.md-typeset .tabbed-labels > label { font-weight: 600; }
+.md-typeset .grid.cards > :is(ul, ol) > li, .md-typeset .grid > .card { border: 1px solid var(--line); border-radius: var(--round); background: var(--sheen), rgb(14 22 32 / .6); box-shadow: var(--rim); }
+.md-typeset :is(img, video):not(.twemoji *) { border-radius: var(--round-row); }
+
+.md-footer { border-top: 1px solid var(--line); }
+.md-footer, .md-footer-meta { background: none; }
+@media print { body { background: none; } }
