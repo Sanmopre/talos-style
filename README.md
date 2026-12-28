@@ -24,7 +24,7 @@ in [`tokens.json`](tokens.json).
 Get it with npm, as a git submodule, or by copying the folder `web/`. There is nothing to build.
 
 ```sh
-npm install "git+https://github.com/Sanmopre/talos-style.git#v0.1.0"
+npm install "git+https://github.com/Sanmopre/talos-style.git"
 git submodule add https://github.com/Sanmopre/talos-style.git submodules/talos-style
 ```
 
@@ -65,8 +65,8 @@ node build.js                             # web, and the values for Godot. Needs
 GODOT=/path/to/godot godot/build.sh       # the same, and the theme for Godot
 ```
 
-Commit what comes out. Then give it a new version tag: applications take the version that they ask for, so none of them
-changes by surprise.
+Commit what comes out. npm and submodules both keep the exact commit that an application was given, so no application
+changes by surprise. `npm update talos-style`, or a pull in the submodule, takes the newest.
 
 | Path | What |
 |---|---|
