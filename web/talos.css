@@ -1,0 +1,174 @@
+/* Made by build.js from tokens.json. Change that file, not this one. */
+@font-face { font-family: Manrope; src: url("manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --ink: #ffffff;
+  --soft: rgb(255 255 255 / .8);
+  --back: #030609;
+  --list: #1b2732;
+  --well: rgb(255 255 255 / .1);
+  --over: rgb(255 255 255 / .2);
+  --lit: rgb(255 255 255 / .24);
+  --line: rgb(255 255 255 / .16);
+  --amber: #ffc55c;
+  --amber-over: #ffd78d;
+  --on-amber: #1c1403;
+  --cyan: #7fe3f0;
+  --blue: #7cbcff;
+  --red: #ff8a7d;
+  --neutral: #eee4c8;
+  --alarm: #ffada3;
+  --danger: #ff6b5c;
+  --trouble: rgb(168 38 24 / .8);
+  /* Glass: a sheen from the top left over a dark tint, and behind it the view, blurred and darker so that white can be read on snow. */
+  --tint: rgb(14 22 32 / .34);
+  --sheen: linear-gradient(155deg, rgb(255 255 255 / .16), rgb(255 255 255 / .03) 38%, rgb(255 255 255 / .06));
+  --blur: blur(22px) saturate(1.7) brightness(0.6);
+  --rim: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 0 0 1px rgb(255 255 255 / .05);
+  --shade: 0 10px 34px rgb(0 8 20 / .3);
+  --gap: 14px;
+  --round: 20px;
+  --round-dialog: 26px;
+  --round-field: 10px;
+  --round-row: 12px;
+  --control: 30px;
+  --text: 14px;
+  --text-small: 12px;
+  --text-title: 18px;
+  --glow: 0 0 10px rgb(255 255 255 / .38);
+  --font: Manrope, system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+}
+/* Without a graphics card the blur would cost more than the view itself: set the class plain on the body. */
+.plain { --blur: none; --tint: rgb(20 30 41 / .86); }
+@media (prefers-reduced-transparency: reduce) { :root { --blur: none; --tint: rgb(20 30 41 / .96); } }
+
+/* ---- Page ---- */
+
+:root { color-scheme: dark; font: var(--text)/1.4 var(--font); font-weight: 500; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--back); }
+h1, h2, p, dl, dd, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1 { font-size: var(--text-title); font-weight: 700; letter-spacing: -.01em; }
+h2 { font-size: var(--text); font-weight: 700; }
+h1, h2 { text-shadow: var(--glow); }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
+
+/* Whose it is: sets --team for what is inside. */
+[data-team=blue] { --team: var(--blue); }
+[data-team=red] { --team: var(--red); }
+[data-team=neutral] { --team: var(--neutral); }
+
+/* ---- Panels ---- */
+
+.glass, button.glass:hover, dialog {
+  color: var(--ink); border: 1px solid var(--line); border-radius: var(--round); background: var(--sheen), var(--tint);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--rim), var(--shade);
+}
+.glass, .scrolls, textarea { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .3) transparent; }
+/* The bar along the top of a window. */
+.bar { height: 50px; padding: 0 9px 0 16px; border-radius: 25px; display: flex; align-items: center; gap: 12px; }
+.bar h1 { display: flex; align-items: center; gap: 9px; letter-spacing: .08em; }
+.bar h1 img { width: 28px; height: 28px; }
+/* Title on the left, buttons on the right. */
+.head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 12px 8px 16px; }
+.group { display: flex; gap: 4px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: end; }
+.note { font-size: var(--text-small); color: var(--soft); }
+.problem { color: var(--alarm); }
+
+/* ---- Buttons and fields ---- */
+
+button, input, select { font: inherit; color: inherit; border-radius: var(--round-field); border: 1px solid transparent; background: var(--well); padding: 4px 10px; min-height: var(--control); transition: background-color .18s, box-shadow .18s, color .18s; }
+button { border-radius: 99px; padding: 4px 13px; font-weight: 600; cursor: pointer; }
+select { appearance: none; padding-right: 26px; text-overflow: ellipsis; background: var(--well) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='white' stroke-opacity='.75' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M1 1l4 4 4-4'/></svg>") no-repeat right 10px center / 9px; }
+select option, select optgroup { background: var(--list); }
+input::placeholder { color: rgb(255 255 255 / .6); }
+input[type=checkbox] { appearance: none; flex: none; width: 36px; height: 21px; min-height: 0; padding: 0; margin: 0; border-radius: 99px; background: var(--lit); position: relative; cursor: pointer; }
+input[type=checkbox]::after { content: ""; position: absolute; top: 1px; left: 1px; width: 17px; height: 17px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .35); transition: translate .2s; }
+input[type=checkbox]:checked { background: var(--amber); box-shadow: 0 0 12px color-mix(in srgb, var(--amber) 40%, transparent); }
+input[type=checkbox]:checked::after { translate: 15px 0; }
+input[type=radio] { appearance: none; flex: none; width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; border-radius: 50%; background: var(--lit); cursor: pointer; }
+input[type=radio]:checked { background: radial-gradient(circle, var(--on-amber) 3.5px, var(--amber) 4px); }
+input[type=range] { appearance: none; min-height: 0; height: 18px; padding: 0; background: linear-gradient(var(--lit), var(--lit)) center / 100% 4px no-repeat; border-radius: 99px; cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .35); }
+input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .35); }
+progress { appearance: none; height: 6px; border: 0; border-radius: 3px; overflow: hidden; background: var(--well); }
+progress::-webkit-progress-bar { background: none; }
+progress::-webkit-progress-value { border-radius: 3px; background: var(--amber); }
+progress::-moz-progress-bar { border-radius: 3px; background: var(--amber); }
+textarea { font: var(--text-small)/1.4 ui-monospace, Consolas, monospace; color: inherit; background: var(--well); border: 1px solid var(--line); border-radius: var(--round-row); padding: 8px; white-space: pre; overflow: auto; }
+
+button:hover { background: var(--over); }
+/* What is switched on. */
+button[aria-pressed=true], button[aria-selected=true] { background: var(--amber); color: var(--on-amber); box-shadow: 0 0 16px color-mix(in srgb, var(--amber) 40%, transparent); }
+/* One choice out of a few: a pane of glass that lies on the chosen one. */
+.segments { display: flex; gap: 2px; padding: 2px; border-radius: 99px; background: rgb(0 8 18 / .24); }
+.segments button { background: none; color: var(--soft); }
+.segments button:hover { color: var(--ink); }
+.segments button[aria-pressed=true] { background: var(--lit); color: var(--ink); text-shadow: var(--glow); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 2px 8px rgb(0 8 20 / .22); }
+/* What closes, cancels or matters less. */
+button.quiet { background: none; color: var(--soft); }
+/* The one button that a dialog is for. */
+button.primary, dialog button[value=ok] { background: var(--amber); color: var(--on-amber); box-shadow: 0 0 16px color-mix(in srgb, var(--amber) 30%, transparent); }
+button.primary:hover, dialog button[value=ok]:hover { background: var(--amber-over); }
+/* What sends a form that is one of several in a panel. */
+button.send:not(:hover, :disabled) { background: color-mix(in srgb, var(--amber) 20%, transparent); border-color: color-mix(in srgb, var(--amber) 70%, transparent); }
+button:disabled { opacity: .45; cursor: default; }
+
+/* ---- Lists, numbers and messages ---- */
+
+/* <ul class="rows"><li data-team="blue"><button aria-pressed="true"><b>Name</b><span class="num">12</span><small>More</small></button></li></ul> */
+.rows button { position: relative; width: 100%; display: grid; grid-template-columns: 1fr auto; text-align: left; font-weight: 500; background: none; border: 0; border-radius: var(--round-row); padding: 5px 10px 5px 18px; margin-bottom: 2px; }
+.rows button::before { content: ""; position: absolute; left: 8px; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: var(--team, var(--cyan)); box-shadow: 0 0 8px var(--team, var(--cyan)); }
+.rows button:hover { background: var(--well); }
+.rows button[aria-pressed=true] { background: rgb(255 255 255 / .18); color: inherit; box-shadow: inset 0 1px 0 rgb(255 255 255 / .2); }
+.rows button[aria-pressed=true] b { text-shadow: var(--glow); }
+.rows b { font-weight: 700; }
+.rows :is(.num, small) { color: var(--soft); font-variant-numeric: tabular-nums; }
+.rows small { grid-column: 1 / -1; font-size: var(--text-small); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* A menu of buttons, one below the other. */
+.choices { padding: 8px; }
+.choices button { display: block; width: 100%; text-align: left; }
+.choices button:not([aria-pressed=true], :hover) { background: none; }
+.choices hr { border: 0; border-top: 1px solid var(--line); margin: 5px 0; }
+
+/* <dl class="numbers"><dt>Speed</dt><dd>420 kt</dd></dl> */
+.numbers { display: grid; grid-template-columns: auto 1fr; gap: 1px 8px; font-size: 13px; align-content: center; }
+.numbers dt { color: var(--soft); }
+.numbers dd { text-align: right; font-weight: 700; text-shadow: var(--glow); font-variant-numeric: tabular-nums; }
+
+/* <ul class="troubles"><li>Engine fire</li></ul> */
+.troubles { display: flex; flex-wrap: wrap; gap: 5px; }
+.troubles li { font-size: var(--text-small); font-weight: 600; padding: 2px 10px; border-radius: 99px; background: var(--trouble); color: #fff; box-shadow: 0 0 12px rgb(255 90 70 / .4); }
+
+/* What has just happened, over the view. <ol class="events"><li data-level="alarm"><b>Engine fire</b><span>lince1</span></li></ol> */
+.events { display: grid; gap: 7px; pointer-events: none; }
+.events li { --level: var(--cyan); padding: 5px 12px 6px; border-left: 3px solid var(--level); background: linear-gradient(90deg, rgb(6 14 20 / .85), rgb(6 14 20 / 0)); transition: opacity .6s, translate .35s cubic-bezier(.2, .9, .3, 1); @starting-style { opacity: 0; translate: -30px 0; } }
+.events li[data-level=notice] { --level: var(--amber); }
+.events li[data-level=alarm] { --level: var(--danger); background: linear-gradient(90deg, rgb(92 16 10 / .85), rgb(60 10 8 / 0)); }
+.events .over { opacity: 0; }
+.events b { display: block; font-size: 15px; letter-spacing: .02em; color: var(--level); text-shadow: 0 0 14px color-mix(in srgb, var(--level) 60%, transparent); }
+.events span { font-size: var(--text-small); color: var(--soft); }
+
+/* A strip of values, such as what lies under the mouse. */
+.readout { display: flex; border-radius: 8px; background: rgb(6 13 19 / .8); border: 1px solid var(--line); font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums; }
+.readout > :not(:empty) { padding: 3px 11px; }
+.readout > :not(:empty) + :not(:empty) { border-left: 1px solid var(--line); }
+
+/* ---- Dialogs ---- */
+
+dialog { width: 340px; padding: 22px; border-radius: var(--round-dialog); }
+dialog::backdrop { background: rgb(4 10 18 / .3); }
+/* What opens comes in softly. */
+dialog[open], .glass:popover-open { transition: opacity .18s; @starting-style { opacity: 0; } }
+dialog:focus-visible { outline: none; }
+dialog form { display: grid; gap: 10px; }
+dialog h2 { font-size: var(--text-title); }
+dialog input[type=checkbox] { justify-self: end; }
+dialog :is(label, .line) { display: grid; grid-template-columns: 1fr 150px; align-items: center; }
+dialog label.wide { grid-template-columns: 1fr; gap: 4px; }
+dialog .row { justify-content: end; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,19 @@
+{
+  "name": "talos-style",
+  "version": "0.1.0",
+  "description": "The look of TALOS for other applications: colours, glass, font and controls, for web pages and for Godot",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": { "type": "git", "url": "git+https://github.com/Sanmopre/talos-style.git" },
+  "exports": {
+    ".": { "style": "./web/talos.css", "default": "./web/tokens.js" },
+    "./talos.css": "./web/talos.css",
+    "./tokens.css": "./web/tokens.css",
+    "./tokens.js": "./web/tokens.js",
+    "./tokens.json": "./tokens.json",
+    "./web/*": "./web/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["web", "tokens.json", "NOTICE"],
+  "scripts": { "build": "node build.js", "test": "node --test tests/*.test.js" }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TALOS style: colours and controls</title>
+<link rel="stylesheet" href="../web/talos.css">
+<style>
+  body { min-height: 100dvh; background: var(--back) url("chart.jpg") center / cover fixed; }
+  main { max-width: 1160px; margin: auto; padding: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); align-items: start; }
+  main > .glass { padding: 14px 16px 16px; display: grid; gap: 12px; }
+  .all { grid-column: 1 / -1; }
+  #colours { display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; }
+  #colours li { font-size: var(--text-small); }
+  #colours i { display: block; height: 46px; margin-bottom: 4px; border-radius: var(--round-row); border: 1px solid var(--line); }
+  #colours span { display: block; color: var(--soft); font-size: 11px; }
+  code { font-size: 11px; color: var(--cyan); }
+  td:last-child { text-align: right; } table { width: 100%; }
+  .field { display: grid; grid-template-columns: 1fr 160px; align-items: center; }
+</style>
+</head>
+<body>
+<main>
+  <section class="glass all"><h1>Colours</h1><ul id="colours"></ul></section>
+  <section class="glass">
+    <h2>Buttons</h2>
+    <table>
+      <tr><td><button>Turn</button></td><td><code>button</code></td></tr>
+      <tr><td><button class="primary">Save</button></td><td><code>.primary</code></td></tr>
+      <tr><td><button class="send">Join up</button></td><td><code>.send</code></td></tr>
+      <tr><td><button class="quiet">Cancel</button></td><td><code>.quiet</code></td></tr>
+      <tr><td><button aria-pressed="true">Record</button></td><td><code>aria-pressed="true"</code></td></tr>
+      <tr><td><button disabled>Fire</button></td><td><code>disabled</code></td></tr>
+    </table>
+    <div class="row"><div class="segments"><button aria-pressed="true">Map</button><button>Around</button><button>Behind</button></div><code>.segments</code></div>
+  </section>
+  <section class="glass">
+    <h2>Fields</h2>
+    <label class="field">Text <input value="lince1"></label>
+    <label class="field">Empty <input placeholder="Such as: lince1"></label>
+    <label class="field">Choice <select><option>Fingertip</option></select></label>
+    <label class="field">Slider <input type="range"></label>
+    <label class="field">Switch <input type="checkbox" checked></label>
+    <div class="field">One of <span class="row"><input type="radio" name="r" checked aria-label="one"><input type="radio" name="r" aria-label="two"></span></div>
+    <div class="field">Progress <progress max="100" value="63" style="width: 160px"></progress></div>
+    <textarea rows="2">startCameras: true</textarea>
+  </section>
+  <section class="glass">
+    <h2>Lists and messages</h2>
+    <ul class="rows"><li data-team="blue"><button aria-pressed="true"><b>lince1</b><span class="num">12 400 ft</span><small>Flies the route</small></button></li><li data-team="red"><button><b>zorro1</b><span class="num">21 000 ft</span><small>Holds over the coast</small></button></li></ul>
+    <ul class="troubles"><li>Fuel leak</li><li>Flaps stuck</li></ul>
+    <dl class="numbers"><dt>Speed</dt><dd>420 kt</dd><dt>Altitude</dt><dd>12 400 ft</dd></dl>
+    <ol class="events"><li><b>lince2 joined up</b><span>12:41:07</span></li><li data-level="alarm"><b>Engine fire on cargo</b><span>12:41:55</span></li></ol>
+    <div><div class="readout" style="width: max-content"><span style="color: var(--amber)">BRG 274°</span><span>37.21 N 6.95 W</span><span>124 m</span></div></div>
+    <p class="problem">There is no such folder.</p>
+    <p class="note">A note, small and soft.</p>
+  </section>
+</main>
+<script type="module">
+  import { colour, map, hud } from '../web/tokens.js';
+  const kebab = name => name.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
+  const add = (values, before) => { for (const [name, value] of Object.entries(values)) {
+    const item = document.createElement('li'), swatch = document.createElement('i'), code = document.createElement('span');
+    swatch.style.background = value; code.textContent = value.replace('rgb(', '').replace(')', ''); item.append(swatch, before + kebab(name), code);
+    document.getElementById('colours').append(item);
+  } };
+  add(colour, '--'); add(map, 'map '); add(hud, 'hud ');
+</script>
+</body>
+</html>

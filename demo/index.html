@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TALOS style</title>
+<link rel="stylesheet" href="../web/talos.css">
+<style>
+  body { height: 100dvh; overflow: hidden; background: var(--back) url("chart.jpg") center / cover; }
+  .glass, .events { position: fixed; }
+  .bar { inset: var(--gap) var(--gap) auto; }
+  .bar h1 { margin-right: auto; }
+  #left { left: var(--gap); top: 78px; width: 250px; }
+  #left ul { padding: 0 8px 8px; }
+  #right { right: var(--gap); top: 78px; width: 340px; }
+  #right > :not(.head) { margin: 0 16px 14px; }
+  #right label { display: grid; gap: 2px; flex: 1; font-size: var(--text-small); color: var(--soft); }
+  #right label :is(input, select) { width: 100%; font-size: var(--text); color: var(--ink); }
+  #right .switch { display: flex; align-items: center; justify-content: space-between; font-size: var(--text); color: var(--ink); }
+  #right .switch input { width: 36px; }
+  .events { left: 294px; top: 92px; width: 300px; }
+  #menu { left: 294px; bottom: var(--gap); width: 200px; }
+  dialog p { color: var(--soft); }
+</style>
+</head>
+<body>
+<header class="glass bar">
+  <h1>EXAMPLE</h1>
+  <div class="segments" id="views"><button aria-pressed="true">Map</button><button aria-pressed="false">Around</button><button aria-pressed="false">Behind</button></div>
+  <button id="record" aria-pressed="true">Record</button>
+  <button id="open">Settings</button>
+</header>
+
+<aside class="glass" id="left">
+  <div class="head"><h2>Aircraft</h2><button class="quiet">All</button></div>
+  <ul class="rows">
+    <li data-team="blue"><button aria-pressed="true"><b>lince1</b><span class="num">12 400 ft</span><small>Flies the route</small></button></li>
+    <li data-team="blue"><button aria-pressed="false"><b>lince2</b><span class="num">12 380 ft</span><small>In formation with lince1</small></button></li>
+    <li data-team="red"><button aria-pressed="false"><b>zorro1</b><span class="num">21 000 ft</span><small>Holds over the coast</small></button></li>
+    <li data-team="neutral"><button aria-pressed="false"><b>cargo</b><span class="num">8 200 ft</span><small>On its way to Seville</small></button></li>
+  </ul>
+</aside>
+
+<ol class="events">
+  <li><b>lince2 joined up</b><span>12:41:07</span></li>
+  <li data-level="notice"><b>zorro1 is low on fuel</b><span>12:41:32</span></li>
+  <li data-level="alarm"><b>Engine fire on cargo</b><span>12:41:55</span></li>
+</ol>
+
+<div class="glass choices" id="menu">
+  <button>Look at it</button><button>Follow it</button><hr><button>Remove</button>
+</div>
+
+<aside class="glass" id="right">
+  <div class="head"><h2>lince1</h2><button>Orders</button></div>
+  <ul class="troubles"><li>Fuel leak</li><li>Flaps stuck</li></ul>
+  <dl class="numbers"><dt>Speed</dt><dd>420 kt</dd><dt>Altitude</dt><dd>12 400 ft</dd><dt>Heading</dt><dd>274°</dd><dt>Fuel</dt><dd>63 %</dd></dl>
+  <progress max="100" value="63" style="width: 308px"></progress>
+  <div class="row"><label>Formation <select><option>Fingertip</option><option>Echelon</option></select></label><label>Altitude, ft <input value="12400"></label></div>
+  <label>Distance <input type="range" value="40"></label>
+  <label class="switch">Lights <input type="checkbox" checked></label>
+  <label class="switch">Smoke <input type="checkbox"></label>
+  <div class="row"><button class="send">Join up</button><button>Turn</button><button class="quiet">Clear</button><button disabled>Fire</button></div>
+  <p class="note">Notes are small and softer than the text.</p>
+</aside>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <label>Name <input value="lince1"></label>
+    <label>Team <select><option>Blue</option><option>Red</option></select></label>
+    <label><span>Remember them</span> <input type="checkbox" checked></label>
+    <p class="note">A dialog has one amber button: what it is for.</p>
+    <div class="row"><button value="cancel" class="quiet">Cancel</button><button value="ok">Save</button></div>
+  </form>
+</dialog>
+<script>
+  document.getElementById('open').onclick = () => document.getElementById('settings').showModal();
+  document.getElementById('record').onclick = e => e.target.ariaPressed = e.target.ariaPressed !== 'true';
+  document.getElementById('views').onclick = e => { if (e.target.matches('button')) for (const b of e.currentTarget.children) b.ariaPressed = b === e.target; };
+</script>
+</body>
+</html>

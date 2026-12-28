@@ -1,0 +1,25 @@
+name: test
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { VERSION: 4.7.2-stable }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - name: Get Godot
+        run: |
+          curl -sSfL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/$VERSION/Godot_v${VERSION}_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d /tmp/godot
+      - name: Build
+        run: |
+          GODOT=/tmp/godot/Godot_v${VERSION}_linux.x86_64 godot/build.sh 2>&1 | tee /tmp/log
+          ! grep -E 'SCRIPT ERROR|was not saved' /tmp/log
+      - name: The files in git are those that the build makes
+        run: git add -A && git diff --cached --exit-code
