@@ -78,8 +78,16 @@ GODOT=/path/to/godot godot/build.sh       # the same, and the theme for Godot
 Commit what comes out. npm and submodules both keep the exact commit that an application was given, so no application
 changes by surprise. `npm update talos-style`, or a pull in the submodule, takes the newest.
 
-[Iris](https://github.com/Sanmopre/Iris) and [spain_tileset_generator](https://github.com/Sanmopre/spain_tileset_generator) look for a
-newer version every hour by themselves: `.github/workflows/style.yml` in those repositories moves the submodule and commits.
+These projects take it by themselves, from the `main` branch here:
+
+| Project | When |
+|---|---|
+| [Iris](https://github.com/Sanmopre/Iris), and its documentation | Every hour (`.github/workflows/style.yml` there), then it is built again |
+| [spain_tileset_generator](https://github.com/Sanmopre/spain_tileset_generator): atlas | Each time atlas starts |
+| blender_procedural_generation: its website | Once a day (`.github/workflows/style.yml` there) |
+
+So a class, a type or a variable that is renamed here has to be renamed there. To have it at once, run the workflow by hand on the page
+Actions of the project.
 
 | Path | What |
 |---|---|
