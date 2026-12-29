@@ -24,8 +24,10 @@ def _parse(text):
 
 
 def colour(name, on="back"):
-    """A colour of tokens.json as '#rrggbb'. `on`: the name of the colour below it, or '#rrggbb'."""
-    rgb, alpha = _parse(TOKENS["colour"][name])
+    """A colour of tokens.json as '#rrggbb', from another group with its name in front: 'hud.green'.
+    `on`: the name of the colour below it, or '#rrggbb'."""
+    group, _, key = name.rpartition(".")
+    rgb, alpha = _parse(TOKENS[group or "colour"][key])
     below, _ = _parse(on if on.startswith("#") else TOKENS["colour"][on])
     return "#" + "".join(f"{round(c * alpha + b * (1 - alpha)):02x}" for c, b in zip(rgb, below))
 
