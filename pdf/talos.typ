@@ -104,6 +104,7 @@
     inset: (x: 6pt, y: 5pt),
   )
   show table: set par(justify: false)
+  // the first row is the header; a table without one can set it back to colour.ink and weight-text
   show table.cell.where(y: 0): set text(fill: colour.cyan, weight: weight-title)
   show figure.caption: set text(8pt, fill: colour.soft)
   body
