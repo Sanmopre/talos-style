@@ -52,6 +52,19 @@ hooks: [submodules/talos-style/mkdocs/talos_style.py]
 
 More: [docs/mkdocs.md](docs/mkdocs.md).
 
+## Use it in a PDF
+
+For documents made with [Typst](https://typst.app), with this repository as a submodule:
+
+```typst
+#import "/submodules/talos-style/pdf/talos.typ": *
+#show: talos.with(title: "The manual")
+```
+
+Scripts in Python can take the colours and the fonts. More: [docs/pdf.md](docs/pdf.md).
+
+![A cover and a page of a PDF in the style](docs/images/pdf.jpg)
+
 ## Dialogs
 
 | Web | Godot |
@@ -82,8 +95,9 @@ These projects take it by themselves, from the `main` branch here:
 
 | Project | When |
 |---|---|
-| [Iris](https://github.com/Sanmopre/Iris), and its documentation | Every hour (`.github/workflows/style.yml` there), then it is built again |
+| [Iris](https://github.com/Sanmopre/Iris), its documentation and its PDFs | Every hour (`.github/workflows/style.yml` there), then it is built again |
 | [spain_tileset_generator](https://github.com/Sanmopre/spain_tileset_generator): atlas | Each time atlas starts |
+| spain_tileset_generator: its plan (PDF) | Once a day (`.github/workflows/style.yml` there) |
 | blender_procedural_generation: its website | Once a day (`.github/workflows/style.yml` there) |
 
 So a class, a type or a variable that is renamed here has to be renamed there. To have it at once, run the workflow by hand on the page
@@ -96,11 +110,12 @@ Actions of the project.
 | `web/` | What web pages use. Written by `build.js` |
 | `godot/addons/talos_style/` | What Godot projects use. `theme.tres`, `title.tres`, `tokens.gd` and `icons/` are written by the build |
 | `mkdocs/` | What documentation sites use |
+| `pdf/` | What PDFs use, with the fonts |
 | `demo/`, `godot/demo/` | The examples in the pictures. Open `demo/index.html`, or the project `godot/` in Godot |
 
 ## License
 
 [Apache License 2.0](LICENSE). The font [Manrope](https://github.com/googlefonts/manrope) is under the
-[SIL Open Font License 1.1](web/manrope.LICENSE.txt). The chart behind the examples shows
+[SIL Open Font License 1.1](web/manrope.LICENSE.txt), and DejaVu Sans Mono, for code in PDFs, under [its own](pdf/fonts/DejaVuSansMono.LICENSE.txt). The chart behind the examples shows
 [open height data](https://registry.opendata.aws/terrain-tiles/), named in [demo/chart-credits.txt](demo/chart-credits.txt).
 The logo of TALOS is not part of the style.

@@ -17,6 +17,10 @@ test('every variable of the style that documentation sites use exists', () => {
     for (const [, name] of read('mkdocs/material.css').matchAll(/var\((--(?!md-)[\w-]+)/g)) assert.ok(known.has(name), name);
 });
 
+test('every colour that the PDF style uses exists', () => {
+    for (const [, name] of read('pdf/talos.typ').matchAll(/colour\.([a-z][\w-]*)(?![\w(-])/g)) assert.ok(name in colour || name === 'pairs', name);
+});
+
 test('the values are the same for the web, for scripts and for Godot', () => {
     const css = read('web/tokens.css'), gd = read('godot/addons/talos_style/tokens.gd');
     for (const [name, value] of Object.entries(colour)) {

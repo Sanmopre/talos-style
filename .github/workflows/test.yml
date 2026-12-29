@@ -13,6 +13,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm test
+      - name: PDF style
+        run: |
+          pip install typst reportlab
+          python pdf/make.py demo/document.typ /tmp/document.pdf
+          python -c "import sys; sys.path.insert(0, 'pdf'); import talos_pdf; talos_pdf.register_fonts(); [talos_pdf.colour(c) for c in talos_pdf.TOKENS['colour']]"
       - name: Get Godot
         run: |
           curl -sSfL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/$VERSION/Godot_v${VERSION}_linux.x86_64.zip"
