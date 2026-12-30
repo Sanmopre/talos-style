@@ -1,4 +1,4 @@
-/* Made by build.js from tokens.json. Change that file, not this one. */
+/* talos-style 1.0.0. Made by build.js from tokens.json. Change that file, not this one. */
 @font-face { font-family: Manrope; src: url("manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 :root {
   --ink: #ffffff;

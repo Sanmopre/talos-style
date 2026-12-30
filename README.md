@@ -24,7 +24,7 @@ in [`tokens.json`](tokens.json).
 Get it with npm, as a git submodule, or by copying the folder `web/`. There is nothing to build.
 
 ```sh
-npm install "git+https://github.com/Sanmopre/talos-style.git"
+npm install "git+https://github.com/Sanmopre/talos-style.git#semver:^1.0.0"
 git submodule add https://github.com/Sanmopre/talos-style.git submodules/talos-style
 ```
 
@@ -88,20 +88,34 @@ node build.js                             # web, and the values for Godot. Needs
 GODOT=/path/to/godot godot/build.sh       # the same, and the theme for Godot
 ```
 
-Commit what comes out. npm and submodules both keep the exact commit that an application was given, so no application
-changes by surprise. `npm update talos-style`, or a pull in the submodule, takes the newest.
+Then give it a version, and commit what comes out:
 
-These projects take it by themselves, from the `main` branch here:
+1. Raise `version` in `package.json`. The first number when a class, a type, a variable or another name that projects use is removed or
+   renamed, the second for something new, the third for the rest. The checks fail when it does not fit (`npm run version-check`).
+2. Say in [`CHANGELOG.md`](CHANGELOG.md) what is different.
+3. Build again, since the version is also in the files.
 
-| Project | When |
+When that reaches `main`, `.github/workflows/release.yml` makes the release `v<version>`.
+
+## Take a new version
+
+npm and submodules both keep the exact version that an application was given, so no application changes by surprise.
+
+```sh
+python submodules/talos-style/tools/update.py            # the newest release with the same first number
+python submodules/talos-style/tools/update.py --major    # also one that removed or renamed something: read CHANGELOG.md first
+npm install "git+https://github.com/Sanmopre/talos-style.git#semver:^1.0.0"     # with npm
+```
+
+These projects use it:
+
+| Project | What |
 |---|---|
-| [Iris](https://github.com/Sanmopre/Iris), its documentation and its PDFs | Every hour (`.github/workflows/style.yml` there), then it is built again |
-| [spain_tileset_generator](https://github.com/Sanmopre/spain_tileset_generator): atlas | Each time atlas starts |
-| spain_tileset_generator: its plan (PDF) | Once a day (`.github/workflows/style.yml` there) |
-| blender_procedural_generation: its website | Once a day (`.github/workflows/style.yml` there) |
+| [Iris](https://github.com/Sanmopre/Iris) | Its interface, its documentation and its PDFs |
+| [spain_tileset_generator](https://github.com/Sanmopre/spain_tileset_generator) | atlas, the viewer of a tileset, and its plan (PDF) |
+| blender_procedural_generation | Its website |
 
-So a class, a type or a variable that is renamed here has to be renamed there. To have it at once, run the workflow by hand on the page
-Actions of the project.
+Their `.github/workflows/style.yml` look for a new release and propose it as a pull request, so nothing changes there before somebody has seen it.
 
 | Path | What |
 |---|---|
@@ -111,6 +125,7 @@ Actions of the project.
 | `godot/addons/talos_style/` | What Godot projects use. `theme.tres`, `title.tres`, `tokens.gd` and `icons/` are written by the build |
 | `mkdocs/` | What documentation sites use |
 | `pdf/` | What PDFs use, with the fonts |
+| `tools/` | `update.py` for projects that have this as a submodule, and the check of the version |
 | `demo/`, `godot/demo/` | The examples in the pictures. Open `demo/index.html`, or the project `godot/` in Godot |
 
 ## License

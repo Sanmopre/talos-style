@@ -2,6 +2,8 @@ class_name TalosTokens
 ## Colours and sizes of the TALOS style, for what the theme does not reach, such as _draw().
 ## Made by build.js from tokens.json. Change that file, not this one.
 
+const VERSION := "1.0.0"
+
 const INK := Color(1.0, 1.0, 1.0, 1.0)
 const SOFT := Color(1.0, 1.0, 1.0, 0.8)
 const BACK := Color(0.0118, 0.0235, 0.0353, 1.0)
