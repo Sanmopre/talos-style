@@ -1,5 +1,6 @@
 // Made by build.js from tokens.json. Change that file, not this one.
 // For what CSS does not reach, such as a canvas or WebGL.
+export const version = "1.0.0";
 export const colour = {
     ink: "#ffffff",
     soft: "rgb(255 255 255 / .8)",

@@ -1,7 +1,7 @@
 name: test
 on:
-  push: { branches: [main] }
   pull_request:
+  workflow_call:
 permissions: { contents: read }
 jobs:
   test:
@@ -9,10 +9,13 @@ jobs:
     timeout-minutes: 10
     env: { VERSION: 4.7.2-stable }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }      # with the tags, for the check of the version
+      - uses: actions/setup-node@v6
         with: { node-version: 22 }
       - run: npm test
+      - name: The version fits what changed since the last release
+        run: npm run version-check
       - name: PDF style
         run: |
           pip install typst reportlab
@@ -23,6 +26,7 @@ jobs:
           curl -sSfL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/$VERSION/Godot_v${VERSION}_linux.x86_64.zip"
           unzip -q /tmp/godot.zip -d /tmp/godot
       - name: Build
+        shell: bash                   # with pipefail: a build that fails is not hidden by tee
         run: |
           GODOT=/tmp/godot/Godot_v${VERSION}_linux.x86_64 godot/build.sh 2>&1 | tee /tmp/log
           ! grep -E 'SCRIPT ERROR|was not saved' /tmp/log

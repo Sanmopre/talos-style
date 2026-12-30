@@ -7,6 +7,7 @@ import { join } from 'node:path';
 const here = import.meta.dirname, addon = join(here, 'godot', 'addons', 'talos_style');
 const tokens = JSON.parse(readFileSync(join(here, 'tokens.json'), 'utf8'));
 const { colour, glass, size, weight, glow, map, hud } = tokens;
+const { version } = JSON.parse(readFileSync(join(here, 'package.json'), 'utf8'));
 const MADE = 'Made by build.js from tokens.json. Change that file, not this one.';
 const FONT = 'Manrope, system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif';
 
@@ -20,7 +21,7 @@ export function parse(text) {
 // ---- Web ----
 
 const css = Object.entries(colour).map(([name, value]) => `  --${name}: ${value};`).join('\n');
-const tokensCss = `/* ${MADE} */
+const tokensCss = `/* talos-style ${version}. ${MADE} */
 @font-face { font-family: Manrope; src: url("manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 :root {
 ${css}
@@ -45,6 +46,7 @@ const camel = name => name.replace(/-(.)/g, (_, c) => c.toUpperCase());
 const object = values => `{\n${Object.entries(values).map(([k, v]) => `    ${camel(k)}: ${JSON.stringify(v)},`).join('\n')}\n}`;
 writeFileSync(join(here, 'web', 'tokens.js'), `// ${MADE}
 // For what CSS does not reach, such as a canvas or WebGL.
+export const version = ${JSON.stringify(version)};
 export const colour = ${object(colour)};
 export const map = ${object(map)};
 export const hud = ${object(hud)};
@@ -62,6 +64,8 @@ mkdirSync(join(addon, 'icons'), { recursive: true });
 writeFileSync(join(addon, 'tokens.gd'), `class_name TalosTokens
 ## Colours and sizes of the TALOS style, for what the theme does not reach, such as _draw().
 ## ${MADE}
+
+const VERSION := ${JSON.stringify(version)}
 
 ${constants(colour)}
 

@@ -1,0 +1,26 @@
+# Makes the release of the version in package.json when it reaches main: the tag v<version>, with its part of CHANGELOG.md. Projects
+# move to releases, not to main (tools/update.py), so what is merged with the version of the last release waits for the next one.
+name: release
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: release
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+    permissions: { contents: read }
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, ref: main }
+      - name: Tag and notes
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          VERSION="$(node -p 'require("./package.json").version')"
+          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then echo "v$VERSION is there already"; exit 0; fi
+          awk -v v="$VERSION" '/^## /{on = ($2 == v); next} on' CHANGELOG.md > /tmp/notes.md
+          gh release create "v$VERSION" --target "$(git rev-parse HEAD)" --title "talos-style $VERSION" --notes-file /tmp/notes.md
